@@ -1,18 +1,16 @@
 const nodemailer = require('nodemailer');
 const logger = require('../config/logger');
 
-// Create transporter
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST || 'smtp.gmail.com',
   port: process.env.EMAIL_PORT || 587,
-  secure: false, // true for 465, false for other ports
+  secure: false, 
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASSWORD
   }
 });
 
-// Verify transporter configuration
 transporter.verify((error, success) => {
   if (error) {
     logger.error('Email transporter verification failed:', error);
@@ -22,7 +20,6 @@ transporter.verify((error, success) => {
 });
 
 const emailService = {
-  // Send welcome email
   sendWelcomeEmail: async (email, name) => {
     try {
       const mailOptions = {
@@ -41,11 +38,9 @@ const emailService = {
       logger.info(`Welcome email sent to ${email}`);
     } catch (error) {
       logger.error('Error sending welcome email:', error);
-      // Don't throw error - email failure shouldn't break registration
     }
   },
 
-  // Send order confirmation email
   sendOrderConfirmation: async (email, orderData) => {
     try {
       const { order_id, total_amount, items } = orderData;
@@ -77,7 +72,6 @@ const emailService = {
     }
   },
 
-  // Send password reset email
   sendPasswordReset: async (email, resetToken) => {
     try {
       const resetUrl = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
@@ -100,11 +94,10 @@ const emailService = {
       logger.info(`Password reset email sent to ${email}`);
     } catch (error) {
       logger.error('Error sending password reset email:', error);
-      throw error; // Throw for password reset as it's critical
+      throw error; 
     }
   },
 
-  // Send order status update
   sendOrderStatusUpdate: async (email, orderData) => {
     try {
       const { order_id, order_status } = orderData;

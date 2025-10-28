@@ -47,14 +47,11 @@ This will create the `grocery_store` database with all tables and sample data.
 ```bash
 cd backend
 
-# Install dependencies
 npm install
 
-# Create .env file
 cp .env.example .env
 
-# Edit .env with your MySQL credentials
-# Update DB_PASSWORD and JWT_SECRET
+
 ```
 
 ### 3. Frontend Setup
@@ -62,10 +59,8 @@ cp .env.example .env
 ```bash
 cd frontend
 
-# Install dependencies
 npm install
 
-# Create .env file (optional, uses localhost:5000 by default)
 cp .env.example .env
 ```
 

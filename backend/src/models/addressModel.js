@@ -1,7 +1,6 @@
 const db = require('../config/database');
 
 const Address = {
-  // Create new address
   create: async (addressData) => {
     try {
       const { 
@@ -15,7 +14,6 @@ const Address = {
         is_default 
       } = addressData;
       
-      // If this is set as default, unset other defaults
       if (is_default) {
         await db.query(
           'UPDATE addresses SET is_default = false WHERE customer_id = ? AND address_type = ?',
@@ -34,7 +32,6 @@ const Address = {
     }
   },
 
-  // Get addresses by customer ID
   getByCustomerId: async (customerId, addressType = null) => {
     try {
       let query = 'SELECT * FROM addresses WHERE customer_id = ?';
@@ -54,7 +51,6 @@ const Address = {
     }
   },
 
-  // Get address by ID
   getById: async (id) => {
     try {
       const [rows] = await db.query(
@@ -67,7 +63,6 @@ const Address = {
     }
   },
 
-  // Update address
   update: async (id, addressData) => {
     try {
       const { 
@@ -79,7 +74,6 @@ const Address = {
         is_default 
       } = addressData;
       
-      // If setting as default, get customer_id first
       if (is_default) {
         const [address] = await db.query('SELECT customer_id, address_type FROM addresses WHERE address_id = ?', [id]);
         if (address.length > 0) {
@@ -102,7 +96,6 @@ const Address = {
     }
   },
 
-  // Delete address
   delete: async (id) => {
     try {
       const [result] = await db.query(

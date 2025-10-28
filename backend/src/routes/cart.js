@@ -3,7 +3,6 @@ const router = express.Router();
 const Cart = require('../models/cartModel');
 const auth = require('../middleware/auth');
 
-// Get cart items
 router.get('/', auth, async (req, res) => {
   try {
     const items = await Cart.getByCustomerId(req.customer.customer_id);
@@ -13,7 +12,6 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// Add item to cart
 router.post('/items', auth, async (req, res) => {
   try {
     const { product_id, quantity } = req.body;
@@ -24,7 +22,6 @@ router.post('/items', auth, async (req, res) => {
   }
 });
 
-// Update cart item quantity
 router.put('/items/:productId', auth, async (req, res) => {
   try {
     const { quantity } = req.body;
@@ -35,7 +32,6 @@ router.put('/items/:productId', auth, async (req, res) => {
   }
 });
 
-// Remove item from cart
 router.delete('/items/:productId', auth, async (req, res) => {
   try {
     await Cart.removeItem(req.customer.customer_id, req.params.productId);
@@ -45,7 +41,6 @@ router.delete('/items/:productId', auth, async (req, res) => {
   }
 });
 
-// Clear cart
 router.delete('/', auth, async (req, res) => {
   try {
     await Cart.clearCart(req.customer.customer_id);

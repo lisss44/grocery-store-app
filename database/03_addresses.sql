@@ -1,4 +1,3 @@
--- Addresses table for customer shipping and billing addresses
 CREATE TABLE IF NOT EXISTS addresses (
   address_id INT PRIMARY KEY AUTO_INCREMENT,
   customer_id INT NOT NULL,

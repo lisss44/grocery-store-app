@@ -11,7 +11,6 @@ const adminAuth = (req, res, next) => {
     
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
     
-    // Check if user has admin role
     if (decoded.role !== 'admin') {
       throw new AuthorizationError('Admin access required');
     }
@@ -29,15 +28,12 @@ const adminAuth = (req, res, next) => {
   }
 };
 
-// Middleware to check specific permissions
 const checkPermission = (permission) => {
   return (req, res, next) => {
     if (!req.admin) {
       return next(new AuthenticationError('Authentication required'));
     }
-    
-    // In a full implementation, check admin.permissions array
-    // For now, all admins have all permissions
+
     next();
   };
 };

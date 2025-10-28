@@ -4,7 +4,6 @@ const Order = require('../models/orderModel');
 const Cart = require('../models/cartModel');
 const auth = require('../middleware/auth');
 
-// Get customer orders
 router.get('/', auth, async (req, res) => {
   try {
     const orders = await Order.getByCustomerId(req.customer.customer_id);
@@ -14,14 +13,12 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// Get order by ID
 router.get('/:id', auth, async (req, res) => {
   try {
     const order = await Order.getById(req.params.id);
     if (!order) {
       return res.status(404).json({ error: 'Order not found' });
     }
-    // Ensure customer can only view their own orders
     if (order.customer_id !== req.customer.customer_id) {
       return res.status(403).json({ error: 'Access denied' });
     }
@@ -31,18 +28,15 @@ router.get('/:id', auth, async (req, res) => {
   }
 });
 
-// Create order from cart
 router.post('/', auth, async (req, res) => {
   try {
     const { shipping_address_id, billing_address_id, payment_method } = req.body;
     
-    // Get cart items
     const cartItems = await Cart.getByCustomerId(req.customer.customer_id);
     if (cartItems.length === 0) {
       return res.status(400).json({ error: 'Cart is empty' });
     }
     
-    // Calculate total
     let total = 0;
     const items = cartItems.map(item => {
       const subtotal = item.price * item.quantity;
@@ -55,7 +49,6 @@ router.post('/', auth, async (req, res) => {
       };
     });
     
-    // Create order
     const orderId = await Order.create({
       customer_id: req.customer.customer_id,
       items,
@@ -65,7 +58,6 @@ router.post('/', auth, async (req, res) => {
       total_amount: total
     });
     
-    // Clear cart
     await Cart.clearCart(req.customer.customer_id);
     
     res.status(201).json({ 
@@ -78,7 +70,6 @@ router.post('/', auth, async (req, res) => {
   }
 });
 
-// Update order status (admin)
 router.patch('/:id/status', async (req, res) => {
   try {
     const { status } = req.body;

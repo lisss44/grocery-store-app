@@ -41,13 +41,11 @@ npm install
 ### 2. Database Setup
 
 ```bash
-# Create database
 mysql -u root -p
 
 CREATE DATABASE grocery_store;
 exit;
 
-# Run migrations
 mysql -u root -p grocery_store < ../database/01_schema.sql
 mysql -u root -p grocery_store < ../database/02_sample_data.sql
 mysql -u root -p grocery_store < ../database/03_addresses.sql
@@ -79,10 +77,8 @@ mkdir -p uploads/products logs
 ### 5. Start the Server
 
 ```bash
-# Development
 npm run dev
 
-# Production
 npm start
 ```
 
@@ -91,13 +87,10 @@ Server will run on http://localhost:5001
 ## 🐳 Docker Setup
 
 ```bash
-# Build and run with Docker Compose
 docker-compose up -d
 
-# View logs
 docker-compose logs -f
 
-# Stop containers
 docker-compose down
 ```
 
@@ -141,13 +134,10 @@ Once the server is running, visit:
 ## 🧪 Testing
 
 ```bash
-# Run all tests
 npm test
 
-# Run tests in watch mode
 npm run test:watch
 
-# Generate coverage report
 npm test -- --coverage
 ```
 
@@ -240,10 +230,8 @@ backend/
 To create an admin account, you need to manually update the database or create a migration:
 
 ```sql
--- Add role column to customers table
 ALTER TABLE customers ADD COLUMN role ENUM('customer', 'admin') DEFAULT 'customer';
 
--- Make a user admin
 UPDATE customers SET role = 'admin' WHERE email = 'admin@example.com';
 ```
 
@@ -269,16 +257,12 @@ Then login with that account to get an admin JWT token.
 ```bash
 npm install -g pm2
 
-# Start application
 pm2 start src/server.js --name grocery-api
 
-# Monitor
 pm2 monit
 
-# View logs
 pm2 logs grocery-api
 
-# Restart
 pm2 restart grocery-api
 ```
 
@@ -298,21 +282,16 @@ ISC
 
 ### Database Connection Issues
 ```bash
-# Check MySQL is running
 mysql -u root -p
 
-# Verify connection details in .env
 ```
 
 ### Email Not Sending
 ```bash
-# For Gmail, enable "Less secure app access" or use App Password
-# https://support.google.com/accounts/answer/185833
 ```
 
 ### Port Already in Use
 ```bash
-# Change PORT in .env or kill the process
 lsof -ti:5001 | xargs kill -9
 ```
 

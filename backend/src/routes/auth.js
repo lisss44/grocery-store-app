@@ -3,12 +3,10 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const Customer = require('../models/customerModel');
 
-// Register
 router.post('/register', async (req, res) => {
   try {
     const { first_name, last_name, email, phone, password } = req.body;
     
-    // Check if customer already exists
     const existingCustomer = await Customer.getByEmail(email);
     if (existingCustomer) {
       return res.status(400).json({ error: 'Email already registered' });
@@ -32,7 +30,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Login
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;

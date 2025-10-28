@@ -1,7 +1,6 @@
 const db = require('../config/database');
 
 const Product = {
-  // Get all products
   getAll: async (categoryId = null) => {
     try {
       let query = `
@@ -26,7 +25,6 @@ const Product = {
     }
   },
 
-  // Get product by ID
   getById: async (id) => {
     try {
       const [rows] = await db.query(
@@ -42,7 +40,6 @@ const Product = {
     }
   },
 
-  // Create new product
   create: async (productData) => {
     try {
       const { product_name, description, category_id, price, stock_quantity, unit, image_url } = productData;
@@ -57,7 +54,6 @@ const Product = {
     }
   },
 
-  // Update product
   update: async (id, productData) => {
     try {
       const { product_name, description, category_id, price, stock_quantity, unit, image_url, is_active } = productData;
@@ -74,7 +70,6 @@ const Product = {
     }
   },
 
-  // Delete product (soft delete)
   delete: async (id) => {
     try {
       const [result] = await db.query(
@@ -87,7 +82,6 @@ const Product = {
     }
   },
 
-  // Update stock quantity
   updateStock: async (id, quantity) => {
     try {
       const [result] = await db.query(

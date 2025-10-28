@@ -1,8 +1,3 @@
-#!/bin/bash
-
-# View Orders Script for Grocery Store Database
-# Usage: ./view-orders.sh [command]
-
 DB_NAME="grocery_store"
 DB_USER="root"
 

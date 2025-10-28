@@ -31,7 +31,6 @@ All images are sourced from Unsplash's free API with optimized 400px width for f
 
 ### Frontend (`Header.js`)
 ```javascript
-// Added navigation on logout
 <button onClick={() => { onLogout(); navigate('/'); }}>
   Logout
 </button>
@@ -39,7 +38,6 @@ All images are sourced from Unsplash's free API with optimized 400px width for f
 
 ### Database
 ```sql
--- Updated all products with image URLs
 UPDATE products SET image_url = 'https://images.unsplash.com/...' 
 WHERE product_name = 'Product Name';
 ```

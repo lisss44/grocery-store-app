@@ -35,11 +35,11 @@
 
 #### Command Line Script: `view-orders.sh`
 ```bash
-./view-orders.sh all        # View all orders
-./view-orders.sh today      # Today's orders
-./view-orders.sh pending    # Pending orders
-./view-orders.sh details 1  # Specific order
-./view-orders.sh stats      # Statistics
+./view-orders.sh all        
+./view-orders.sh today      
+./view-orders.sh pending    
+./view-orders.sh details 1  
+./view-orders.sh stats      
 ```
 
 #### SQL Queries: `VIEW_ORDERS.sql`
@@ -87,10 +87,8 @@ order_items (
 
 ### Quick View
 ```bash
-# All orders
 mysql -u root grocery_store -e "SELECT * FROM orders;"
 
-# Order with customer name
 mysql -u root grocery_store -e "
   SELECT 
     o.order_id,
@@ -163,13 +161,10 @@ Shows:
 
 ### Via Command Line
 ```bash
-# View the order
 ./view-orders.sh all
 
-# View details
 ./view-orders.sh details [order_id]
 
-# Check stats
 ./view-orders.sh stats
 ```
 

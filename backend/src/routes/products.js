@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const Product = require('../models/productModel');
 
-// Get all products
 router.get('/', async (req, res) => {
   try {
     const { category_id } = req.query;
@@ -13,7 +12,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get product by ID
 router.get('/:id', async (req, res) => {
   try {
     const product = await Product.getById(req.params.id);
@@ -26,7 +24,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Create product (admin)
 router.post('/', async (req, res) => {
   try {
     const productId = await Product.create(req.body);
@@ -36,7 +33,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Update product (admin)
 router.put('/:id', async (req, res) => {
   try {
     const updated = await Product.update(req.params.id, req.body);
@@ -49,7 +45,6 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// Delete product (admin)
 router.delete('/:id', async (req, res) => {
   try {
     const deleted = await Product.delete(req.params.id);

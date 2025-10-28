@@ -102,7 +102,7 @@ const options = {
       { name: 'Upload', description: 'File upload endpoints' }
     ]
   },
-  apis: ['./src/routes/*.js'] // Path to API docs
+  apis: ['./src/routes/*.js'] 
 };
 
 const specs = swaggerJsdoc(options);

@@ -27,32 +27,24 @@ The grocery store application now has a fully functional cart and order system w
 ### Method 1: Command Line Script (Recommended)
 
 ```bash
-# View all orders
 ./view-orders.sh all
 
-# View today's orders
 ./view-orders.sh today
 
-# View pending orders
 ./view-orders.sh pending
 
-# View specific order details
 ./view-orders.sh details 1
 
-# View order statistics
 ./view-orders.sh stats
 ```
 
 ### Method 2: Direct MySQL Queries
 
 ```bash
-# Connect to MySQL
 mysql -u root grocery_store
 
-# View all orders
 SELECT * FROM orders;
 
-# View order with customer info
 SELECT 
   o.order_id,
   o.order_date,
@@ -63,14 +55,12 @@ SELECT
 FROM orders o
 JOIN customers c ON o.customer_id = c.customer_id;
 
-# View order items
 SELECT * FROM order_items WHERE order_id = 1;
 ```
 
 ### Method 3: SQL File Queries
 
 ```bash
-# Run any query from VIEW_ORDERS.sql
 mysql -u root grocery_store < VIEW_ORDERS.sql
 ```
 
@@ -119,12 +109,10 @@ mysql -u root grocery_store < VIEW_ORDERS.sql
 
 ### 1. Add Items to Cart
 ```bash
-# Login first
 curl -X POST http://localhost:5001/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"john@example.com","password":"password123"}'
 
-# Add to cart (use token from login)
 curl -X POST http://localhost:5001/api/cart/items \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
@@ -197,10 +185,8 @@ This shows:
 
 ### Can't view orders?
 ```bash
-# Check if orders exist
 mysql -u root grocery_store -e "SELECT COUNT(*) FROM orders;"
 
-# Check database connection
 mysql -u root -e "SHOW DATABASES;"
 ```
 

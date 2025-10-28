@@ -7,7 +7,6 @@ const Product = require('../models/productModel');
 const Order = require('../models/orderModel');
 const emailService = require('../services/emailService');
 
-// Dashboard statistics
 router.get('/dashboard/stats', adminAuth, asyncHandler(async (req, res) => {
   const [orderStats] = await db.query(`
     SELECT 
@@ -46,7 +45,6 @@ router.get('/dashboard/stats', adminAuth, asyncHandler(async (req, res) => {
   });
 }));
 
-// Get all orders (with filters)
 router.get('/orders', adminAuth, asyncHandler(async (req, res) => {
   const { status, date_from, date_to, limit = 50, offset = 0 } = req.query;
   
@@ -83,7 +81,6 @@ router.get('/orders', adminAuth, asyncHandler(async (req, res) => {
   res.json(orders);
 }));
 
-// Update order status
 router.patch('/orders/:id/status', adminAuth, asyncHandler(async (req, res) => {
   const { status } = req.body;
   const orderId = req.params.id;
@@ -95,10 +92,8 @@ router.patch('/orders/:id/status', adminAuth, asyncHandler(async (req, res) => {
 
   await Order.updateStatus(orderId, status);
 
-  // Get order details for email
   const order = await Order.getById(orderId);
   
-  // Send status update email
   if (order && order.email) {
     await emailService.sendOrderStatusUpdate(order.email, {
       order_id: orderId,
@@ -109,7 +104,6 @@ router.patch('/orders/:id/status', adminAuth, asyncHandler(async (req, res) => {
   res.json({ message: 'Order status updated successfully' });
 }));
 
-// Get all customers
 router.get('/customers', adminAuth, asyncHandler(async (req, res) => {
   const [customers] = await db.query(`
     SELECT 
@@ -125,7 +119,6 @@ router.get('/customers', adminAuth, asyncHandler(async (req, res) => {
   res.json(customers);
 }));
 
-// Get all products (admin view - including inactive)
 router.get('/products', adminAuth, asyncHandler(async (req, res) => {
   const [products] = await db.query(`
     SELECT p.*, c.category_name,
@@ -140,7 +133,6 @@ router.get('/products', adminAuth, asyncHandler(async (req, res) => {
   res.json(products);
 }));
 
-// Create product (admin only)
 router.post('/products', adminAuth, asyncHandler(async (req, res) => {
   const productId = await Product.create(req.body);
   res.status(201).json({ 
@@ -149,19 +141,16 @@ router.post('/products', adminAuth, asyncHandler(async (req, res) => {
   });
 }));
 
-// Update product (admin only)
 router.put('/products/:id', adminAuth, asyncHandler(async (req, res) => {
   await Product.update(req.params.id, req.body);
   res.json({ message: 'Product updated successfully' });
 }));
 
-// Delete product (admin only)
 router.delete('/products/:id', adminAuth, asyncHandler(async (req, res) => {
   await Product.delete(req.params.id);
   res.json({ message: 'Product deleted successfully' });
 }));
 
-// Sales report
 router.get('/reports/sales', adminAuth, asyncHandler(async (req, res) => {
   const { date_from, date_to } = req.query;
   
@@ -191,7 +180,6 @@ router.get('/reports/sales', adminAuth, asyncHandler(async (req, res) => {
   res.json(report);
 }));
 
-// Top selling products
 router.get('/reports/top-products', adminAuth, asyncHandler(async (req, res) => {
   const [products] = await db.query(`
     SELECT 

@@ -1,4 +1,3 @@
-// User storage utilities
 
 export const saveUser = (userData) => {
   localStorage.setItem('user', JSON.stringify(userData));

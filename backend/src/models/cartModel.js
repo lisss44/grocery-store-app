@@ -1,7 +1,6 @@
 const db = require('../config/database');
 
 const Cart = {
-  // Get cart items for customer
   getByCustomerId: async (customerId) => {
     try {
       const [rows] = await db.query(
@@ -17,7 +16,6 @@ const Cart = {
     }
   },
 
-  // Add item to cart
   addItem: async (customerId, productId, quantity) => {
     try {
       const [result] = await db.query(
@@ -32,7 +30,6 @@ const Cart = {
     }
   },
 
-  // Update cart item quantity
   updateQuantity: async (customerId, productId, quantity) => {
     try {
       const [result] = await db.query(
@@ -45,7 +42,6 @@ const Cart = {
     }
   },
 
-  // Remove item from cart
   removeItem: async (customerId, productId) => {
     try {
       const [result] = await db.query(
@@ -58,7 +54,6 @@ const Cart = {
     }
   },
 
-  // Clear cart
   clearCart: async (customerId) => {
     try {
       const [result] = await db.query(

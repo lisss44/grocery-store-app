@@ -51,10 +51,8 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MSwiZW1haWwiOiJqb2huQGV
 
 ### In Components:
 ```javascript
-// Get complete user object
 const user = JSON.parse(localStorage.getItem('user'));
 
-// Access specific properties
 const userId = user.customer_id;
 const userName = `${user.first_name} ${user.last_name}`;
 const userEmail = user.email;
@@ -93,13 +91,10 @@ const fullName = getUserFullName();
 You can inspect stored data in the browser console:
 
 ```javascript
-// View stored user
 console.log(JSON.parse(localStorage.getItem('user')));
 
-// View token
 console.log(localStorage.getItem('token'));
 
-// Clear all auth data
 localStorage.removeItem('user');
 localStorage.removeItem('token');
 ```

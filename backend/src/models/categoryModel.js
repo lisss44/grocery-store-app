@@ -1,7 +1,6 @@
 const db = require('../config/database');
 
 const Category = {
-  // Get all categories
   getAll: async () => {
     try {
       const [rows] = await db.query('SELECT * FROM categories ORDER BY category_name');
@@ -11,7 +10,6 @@ const Category = {
     }
   },
 
-  // Get category by ID
   getById: async (id) => {
     try {
       const [rows] = await db.query('SELECT * FROM categories WHERE category_id = ?', [id]);
@@ -21,7 +19,6 @@ const Category = {
     }
   },
 
-  // Create new category
   create: async (categoryData) => {
     try {
       const { category_name, description } = categoryData;

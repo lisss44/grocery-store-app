@@ -2,13 +2,11 @@ const request = require('supertest');
 const express = require('express');
 const productsRouter = require('../routes/products');
 
-// Mock the database
 jest.mock('../config/database');
 jest.mock('../models/productModel');
 
 const Product = require('../models/productModel');
 
-// Create a test app
 const app = express();
 app.use(express.json());
 app.use('/api/products', productsRouter);

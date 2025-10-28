@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # MySQL Database
   db:
     image: mysql:8.0
     container_name: grocery_db
@@ -22,7 +21,6 @@ services:
       timeout: 5s
       retries: 5
 
-  # Backend API
   backend:
     build: ./backend
     container_name: grocery_backend
@@ -50,7 +48,6 @@ services:
       - ./backend/uploads:/usr/src/app/uploads
       - ./backend/logs:/usr/src/app/logs
 
-  # Frontend (React)
   frontend:
     build: ./frontend
     container_name: grocery_frontend

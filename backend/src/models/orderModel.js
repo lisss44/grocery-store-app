@@ -1,7 +1,6 @@
 const db = require('../config/database');
 
 const Order = {
-  // Create new order
   create: async (orderData) => {
     const connection = await db.getConnection();
     
@@ -10,7 +9,6 @@ const Order = {
       
       const { customer_id, items, shipping_address_id, billing_address_id, payment_method, total_amount } = orderData;
       
-      // Insert order
       const [orderResult] = await connection.query(
         `INSERT INTO orders (customer_id, total_amount, shipping_address_id, billing_address_id, payment_method) 
          VALUES (?, ?, ?, ?, ?)`,
@@ -19,7 +17,6 @@ const Order = {
       
       const orderId = orderResult.insertId;
       
-      // Insert order items and update stock
       for (const item of items) {
         await connection.query(
           `INSERT INTO order_items (order_id, product_id, quantity, unit_price, subtotal) 
@@ -27,7 +24,6 @@ const Order = {
           [orderId, item.product_id, item.quantity, item.unit_price, item.subtotal]
         );
         
-        // Decrease stock
         await connection.query(
           'UPDATE products SET stock_quantity = stock_quantity - ? WHERE product_id = ?',
           [item.quantity, item.product_id]
@@ -44,7 +40,6 @@ const Order = {
     }
   },
 
-  // Get orders by customer
   getByCustomerId: async (customerId) => {
     try {
       const [rows] = await db.query(
@@ -63,7 +58,6 @@ const Order = {
     }
   },
 
-  // Get order by ID with items
   getById: async (orderId) => {
     try {
       const [orders] = await db.query(
@@ -100,7 +94,6 @@ const Order = {
     }
   },
 
-  // Update order status
   updateStatus: async (orderId, status) => {
     try {
       const [result] = await db.query(
@@ -113,7 +106,6 @@ const Order = {
     }
   },
 
-  // Update payment status
   updatePaymentStatus: async (orderId, status) => {
     try {
       const [result] = await db.query(

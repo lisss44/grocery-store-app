@@ -123,9 +123,9 @@ Your grocery store backend is now **production-ready** with all critical enterpr
 
 **Commands:**
 ```bash
-npm test              # Run all tests
-npm run test:watch    # Watch mode
-npm test -- --coverage # Coverage report
+npm test              
+npm run test:watch    
+npm test -- --coverage 
 ```
 
 ---
@@ -160,9 +160,9 @@ npm test -- --coverage # Coverage report
 
 **Commands:**
 ```bash
-docker-compose up -d     # Start all services
-docker-compose logs -f   # View logs
-docker-compose down      # Stop services
+docker-compose up -d    
+docker-compose logs -f   
+docker-compose down     
 ```
 
 ---
@@ -235,7 +235,6 @@ docker-compose down      # Stop services
 
 ### Recommended Schema Updates
 ```sql
--- Add role column for admin functionality
 ALTER TABLE customers ADD COLUMN role ENUM('customer', 'admin') DEFAULT 'customer';
 ```
 
@@ -271,22 +270,16 @@ ALTER TABLE customers ADD COLUMN role ENUM('customer', 'admin') DEFAULT 'custome
 ## 🚀 Quick Start Commands
 
 ```bash
-# Install dependencies
 cd backend && npm install
 
-# Create directories
 mkdir -p uploads/products logs
 
-# Run database migration
 mysql -u root grocery_store < ../database/03_addresses.sql
 
-# Start development server
 npm run dev
 
-# Run tests
 npm test
 
-# Start with Docker
 docker-compose up -d
 ```
 

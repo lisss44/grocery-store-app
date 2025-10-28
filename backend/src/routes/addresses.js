@@ -6,7 +6,6 @@ const { asyncHandler } = require('../middleware/errorHandler');
 const { NotFoundError, ValidationError } = require('../utils/errors');
 const { body, validationResult } = require('express-validator');
 
-// Validation rules
 const addressValidation = [
   body('street_address').notEmpty().withMessage('Street address is required'),
   body('city').notEmpty().withMessage('City is required'),
@@ -16,13 +15,11 @@ const addressValidation = [
   body('address_type').isIn(['shipping', 'billing']).withMessage('Invalid address type')
 ];
 
-// Get customer addresses
 router.get('/', auth, asyncHandler(async (req, res) => {
   const addresses = await Address.getByCustomerId(req.customer.customer_id);
   res.json(addresses);
 }));
 
-// Get specific address
 router.get('/:id', auth, asyncHandler(async (req, res) => {
   const address = await Address.getById(req.params.id);
   
@@ -30,7 +27,6 @@ router.get('/:id', auth, asyncHandler(async (req, res) => {
     throw new NotFoundError('Address not found');
   }
   
-  // Ensure customer can only access their own addresses
   if (address.customer_id !== req.customer.customer_id) {
     throw new NotFoundError('Address not found');
   }
@@ -38,7 +34,6 @@ router.get('/:id', auth, asyncHandler(async (req, res) => {
   res.json(address);
 }));
 
-// Create new address
 router.post('/', auth, addressValidation, asyncHandler(async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -57,7 +52,6 @@ router.post('/', auth, addressValidation, asyncHandler(async (req, res) => {
   });
 }));
 
-// Update address
 router.put('/:id', auth, addressValidation, asyncHandler(async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -70,7 +64,6 @@ router.put('/:id', auth, addressValidation, asyncHandler(async (req, res) => {
     throw new NotFoundError('Address not found');
   }
   
-  // Ensure customer can only update their own addresses
   if (address.customer_id !== req.customer.customer_id) {
     throw new NotFoundError('Address not found');
   }
@@ -79,7 +72,6 @@ router.put('/:id', auth, addressValidation, asyncHandler(async (req, res) => {
   res.json({ message: 'Address updated successfully' });
 }));
 
-// Delete address
 router.delete('/:id', auth, asyncHandler(async (req, res) => {
   const address = await Address.getById(req.params.id);
   
@@ -87,7 +79,6 @@ router.delete('/:id', auth, asyncHandler(async (req, res) => {
     throw new NotFoundError('Address not found');
   }
   
-  // Ensure customer can only delete their own addresses
   if (address.customer_id !== req.customer.customer_id) {
     throw new NotFoundError('Address not found');
   }

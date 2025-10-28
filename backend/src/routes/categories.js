@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const Category = require('../models/categoryModel');
 
-// Get all categories
 router.get('/', async (req, res) => {
   try {
     const categories = await Category.getAll();
@@ -12,7 +11,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get category by ID
 router.get('/:id', async (req, res) => {
   try {
     const category = await Category.getById(req.params.id);
@@ -25,7 +23,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Create category (admin)
 router.post('/', async (req, res) => {
   try {
     const categoryId = await Category.create(req.body);

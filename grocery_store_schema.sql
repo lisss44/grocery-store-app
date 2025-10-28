@@ -1,11 +1,7 @@
--- Grocery Store Database Schema
-
--- Drop database if exists and create new one
 DROP DATABASE IF EXISTS grocery_store;
 CREATE DATABASE grocery_store;
 USE grocery_store;
 
--- Categories table
 CREATE TABLE categories (
     category_id INT PRIMARY KEY AUTO_INCREMENT,
     category_name VARCHAR(100) NOT NULL,
@@ -14,7 +10,6 @@ CREATE TABLE categories (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Products table
 CREATE TABLE products (
     product_id INT PRIMARY KEY AUTO_INCREMENT,
     product_name VARCHAR(200) NOT NULL,
@@ -22,7 +17,7 @@ CREATE TABLE products (
     category_id INT,
     price DECIMAL(10, 2) NOT NULL,
     stock_quantity INT DEFAULT 0,
-    unit VARCHAR(50), -- e.g., 'kg', 'lbs', 'piece', 'dozen'
+    unit VARCHAR(50), 
     image_url VARCHAR(500),
     is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -30,7 +25,6 @@ CREATE TABLE products (
     FOREIGN KEY (category_id) REFERENCES categories(category_id) ON DELETE SET NULL
 );
 
--- Customers table
 CREATE TABLE customers (
     customer_id INT PRIMARY KEY AUTO_INCREMENT,
     first_name VARCHAR(100) NOT NULL,
@@ -42,7 +36,6 @@ CREATE TABLE customers (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Addresses table
 CREATE TABLE addresses (
     address_id INT PRIMARY KEY AUTO_INCREMENT,
     customer_id INT NOT NULL,
@@ -57,7 +50,6 @@ CREATE TABLE addresses (
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
 );
 
--- Orders table
 CREATE TABLE orders (
     order_id INT PRIMARY KEY AUTO_INCREMENT,
     customer_id INT NOT NULL,
@@ -74,7 +66,6 @@ CREATE TABLE orders (
     FOREIGN KEY (billing_address_id) REFERENCES addresses(address_id)
 );
 
--- Order Items table
 CREATE TABLE order_items (
     order_item_id INT PRIMARY KEY AUTO_INCREMENT,
     order_id INT NOT NULL,
@@ -86,7 +77,6 @@ CREATE TABLE order_items (
     FOREIGN KEY (product_id) REFERENCES products(product_id)
 );
 
--- Shopping Cart table
 CREATE TABLE shopping_cart (
     cart_id INT PRIMARY KEY AUTO_INCREMENT,
     customer_id INT NOT NULL,
@@ -98,7 +88,6 @@ CREATE TABLE shopping_cart (
     UNIQUE KEY unique_cart_item (customer_id, product_id)
 );
 
--- Reviews table
 CREATE TABLE reviews (
     review_id INT PRIMARY KEY AUTO_INCREMENT,
     product_id INT NOT NULL,
@@ -110,7 +99,6 @@ CREATE TABLE reviews (
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
 );
 
--- Insert sample categories
 INSERT INTO categories (category_name, description) VALUES
 ('Fruits & Vegetables', 'Fresh produce including fruits and vegetables'),
 ('Dairy & Eggs', 'Milk, cheese, yogurt, eggs, and other dairy products'),
@@ -121,7 +109,6 @@ INSERT INTO categories (category_name, description) VALUES
 ('Snacks', 'Chips, cookies, candy, and other snack items'),
 ('Frozen Foods', 'Frozen meals, vegetables, and desserts');
 
--- Insert sample products
 INSERT INTO products (product_name, description, category_id, price, stock_quantity, unit, image_url) VALUES
 ('Organic Bananas', 'Fresh organic bananas', 1, 2.99, 150, 'lbs', 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400'),
 ('Whole Milk', 'Fresh whole milk', 2, 4.49, 80, 'gallon', 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400'),

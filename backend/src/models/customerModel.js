@@ -2,7 +2,6 @@ const db = require('../config/database');
 const bcrypt = require('bcryptjs');
 
 const Customer = {
-  // Create new customer
   create: async (customerData) => {
     try {
       const { first_name, last_name, email, phone, password } = customerData;
@@ -19,7 +18,6 @@ const Customer = {
     }
   },
 
-  // Get customer by email
   getByEmail: async (email) => {
     try {
       const [rows] = await db.query(
@@ -32,7 +30,6 @@ const Customer = {
     }
   },
 
-  // Get customer by ID
   getById: async (id) => {
     try {
       const [rows] = await db.query(
@@ -45,12 +42,10 @@ const Customer = {
     }
   },
 
-  // Verify password
   verifyPassword: async (plainPassword, hashedPassword) => {
     return await bcrypt.compare(plainPassword, hashedPassword);
   },
 
-  // Update customer
   update: async (id, customerData) => {
     try {
       const { first_name, last_name, phone } = customerData;
