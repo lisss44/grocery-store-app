@@ -1,0 +1,121 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  padding: 60px 20px;
+}
+
+.auth-box {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+  border-radius: 2px;
+  padding: 60px 50px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 12px 48px rgba(26, 21, 16, 0.15);
+  border: 1px solid rgba(201, 160, 80, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #c9a050 0%, #d4af37 50%, #c9a050 100%);
+}
+
+.auth-box h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  margin-bottom: 45px;
+  color: #2c2416;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.form-group {
+  margin-bottom: 28px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: #2c2416;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid rgba(44, 36, 22, 0.15);
+  border-radius: 2px;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #2c2416;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-group input::placeholder {
+  color: #8a7f72;
+  opacity: 0.6;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #c9a050;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(201, 160, 80, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-full {
+  width: 100%;
+  padding: 16px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 35px;
+  color: #5a4f42;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.auth-link a {
+  color: #c9a050;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.auth-link a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a050 0%, #d4af37 100%);
+  transition: width 0.3s ease;
+}
+
+.auth-link a:hover {
+  color: #d4af37;
+}
+
+.auth-link a:hover::after {
+  width: 100%;
+}
